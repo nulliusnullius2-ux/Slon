@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Elephant</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:monospace;
+    color:#00ff66;
+}
+
+/* GŁÓWNY TERMINAL */
+
+#terminal{
+    position:absolute;
+    left:20px;
+    top:20px;
+
+    width:42%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-size:20px;
+    line-height:26px;
+
+    white-space:pre-line;
+
+    text-shadow:
+    0 0 5px #00ff66,
+    0 0 15px #00ff66;
+}
+
+/* KOD OBOK SŁONIA */
+
+#sidecode{
+    position:absolute;
+
+    left:45%;
+    top:10%;
+
+    width:18%;
+    height:80%;
+
+    overflow:hidden;
+
+    color:#00ff66;
+
+    font-size:16px;
+    line-height:18px;
+
+    white-space:pre-line;
+
+    text-shadow:
+    0 0 5px #00ff66,
+    0 0 15px #00ff66;
+}
+
+/* SŁOŃ */
+
+#human{
+    position:absolute;
+
+    right:4%;
+    bottom:5%;
+
+    font-size:8px;
+
+    color:#00ff66;
+
+    line-height:8px;
+
+    white-space:pre;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66,
+    0 0 40px #00ff66;
+
+    transform:scale(3.6);
+}
+
+/* NAPIS */
+
+.warning{
+    position:absolute;
+
+    top:40px;
+    right:50px;
+
+    color:red;
+
+    font-size:55px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 25px red,
+    0 0 50px red;
+
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+
+/* GLITCH */
+
+.glitch{
+    animation:shake 0.12s infinite;
+}
+
+@keyframes shake{
+
+    0%{transform:translate(0px);}
+    25%{transform:translate(1px,-1px);}
+    50%{transform:translate(-1px,1px);}
+    75%{transform:translate(1px,1px);}
+    100%{transform:translate(0px);}
+}
+
+</style>
+</head>
+
+<body class="glitch">
+
+<div class="warning">
+You ∆®€ #∆Cked
+</div>
+
+<div id="terminal"></div>
+
+<div id="sidecode"></div>
+
+<div id="human"></div>
+
+<script>
+
+/* ===================================
+   LEWY TERMINAL
+=================================== */
+
+const terminal =
+document.getElementById("terminal");
+
+const fakeLogs = [
+
+"ACCESSING DEVICE STORAGE...",
+"READING APPLICATION FILES...",
+"OPENING ENCRYPTED DATA...",
+"SYNCING LOCAL DATABASE...",
+"ANALYZING DEVICE MEMORY...",
+"EXPORTING ARCHIVE...",
+"EXTRACTING SAVED TOKENS...",
+"CONNECTING SECURE CHANNEL...",
+"READING CACHE...",
+"VERIFYING SESSION...",
+"DOWNLOADING BACKUP...",
+"SCANNING FILE SYSTEM...",
+"COLLECTING DEVICE INFO...",
+"READING LOCAL STORAGE...",
+"SYNCING SECURE MODULE...",
+"READING TEMPORARY FILES...",
+"OPENING SESSION TOKENS...",
+"ANALYZING MEMORY BLOCKS...",
+"DOWNLOADING ARCHIVE...",
+"READING DEVICE CACHE..."
+];
+
+function randomNumber(){
+
+    return Math.floor(
+    Math.random()*999999999);
+}
+
+function addLine(){
+
+    const text =
+`[${randomNumber()}]
+${fakeLogs[Math.floor(Math.random()*fakeLogs.length)]}
+
+`;
+
+    terminal.innerHTML += text;
+
+    if(terminal.innerHTML.length > 50000){
+
+        terminal.innerHTML = "";
+    }
+
+    terminal.scrollTop =
+    terminal.scrollHeight;
+}
+
+setInterval(addLine,55);
+
+/* ===================================
+   KOD OBOK SŁONIA
+=================================== */
+
+const sidecode =
+document.getElementById("sidecode");
+
+const codeLines = [
+
+"011010101010101",
+"fjf5hc7djafks346",
+"root_access=true",
+"device_memory.dump",
+"cache_override.exe",
+"token_sync.active",
+"system_control=true",
+"bypass_firewall()",
+"data_stream.open",
+"kernel_access.granted",
+"archive_unpacking...",
+"session_key_found",
+"zxv67xbk6ogsv35",
+"security_layer_fail",
+"memory_scan.active",
+"packet_transfer.live",
+"backup_extracting...",
+"device_shell.open",
+"admin_override=true",
+"connection_established",
+"transferring_data...",
+"remote_access=true",
+"upload_complete",
+"decrypting_tokens..."
+];
+
+function addSideCode(){
+
+const line =
+codeLines[
+Math.floor(
+Math.random()*codeLines.length
+)];
+
+sidecode.innerHTML +=
+line + "\n";
+
+if(sidecode.innerHTML.length > 20000){
+
+sidecode.innerHTML = "";
+}
+
+sidecode.scrollTop =
+sidecode.scrollHeight;
+}
+
+setInterval(addSideCode,40);
+
+/* ===================================
+   ANIMOWANY SŁOŃ
+=================================== */
+
+const frames = [
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+      jjjjjjjjjj                  jjjjjjjjjj
+   jjjjjjjjjjjjjjj            jjjjjjjjjjjjjjj
+ jjjjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjjj
+
+                  #######
+               #############
+             #######  #######
+            ######      ######
+             #####      #####
+               ############
+                    ####
+                    ####
+                    ####
+                    ####
+                  ########
+                ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`,
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+         jjjjjjjjj                  jjjjjjjjj
+      jjjjjjjjjjjjjj            jjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjj
+  jjjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjj
+
+                       #######
+                    #############
+                  #######  #######
+                 ######      ######
+                  #####      #####
+                    ############
+                         ####
+                          ####
+                           ####
+                            ####
+                        ########
+                      ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`,
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+   jjjjjjjjjjj                  jjjjjjjjjjj
+ jjjjjjjjjjjjjjj            jjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjjj
+
+                #######
+             #############
+           #######  #######
+          ######      ######
+           #####      #####
+             ############
+                  ####
+                 ####
+                ####
+               ####
+             ########
+           ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`
+];
+
+let frame = 0;
+
+function animate(){
+
+document.getElementById("human")
+.textContent = frames[frame];
+
+frame++;
+
+if(frame >= frames.length){
+
+frame = 0;
+}
+}
+
+setInterval(animate,320);
+
+animate();
+
+</script>
+
+</body>
+</html>
